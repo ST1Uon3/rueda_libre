@@ -57,11 +57,7 @@
                 </li>
                
               </ul>
-              <form class="d-flex">
-                <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-                
-                <button class="btn btn-outline-secondary" type="submit">Search</button>
-              </form>
+              
             </div>
           </div>
         </nav>
@@ -247,8 +243,8 @@
 
 </main>
 
-
-  <footer  class="pie">
+  
+    <footer  class="pie">
        <section>
         <h4>&copy Rueda Libre</h4><p>Todos los derechos reservados.</p>
         <strong><p>Contácto</p></strong>
@@ -257,6 +253,8 @@
        </section>
 
     </footer>
+  
+  
 
       <a href="https://wa.me/573000000000" class="btn-whatsapp icono-contenedor" target="_blank" rel="noopener noreferrer" aria-label="Chat de WhatsApp">
   <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-whatsapp" viewBox="0 0 16 16">
@@ -276,7 +274,6 @@
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.needs-validation').forEach(form => {
       form.addEventListener('submit', event => {
-        // Quita espacios sobrantes antes de validar
         ['nombre', 'documento', 'correo', 'telefono'].forEach(id => {
           const campo = form.querySelector('#' + id);
           if (campo) campo.value = campo.value.trim();
@@ -285,7 +282,6 @@
         if (!form.checkValidity()) {
           event.preventDefault();
           event.stopPropagation();
-          // Lleva al primer campo con error
           const primero = form.querySelector(':invalid');
           if (primero) primero.focus();
         }
