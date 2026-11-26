@@ -1,119 +1,145 @@
 <!DOCTYPE html>
-<html lang="Es">
+<html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reservas Rueda Libre</title>
-
+    <title>Reservas | Rueda Libre</title>
     <link rel="stylesheet" href="../css/styles.css">
 </head>
+
 <body>
+    <header class="rlencabezado">
+        <div class="encabezado-top">
+            <div>
+                <h1>Rueda Libre</h1>
+                <p class="subtitulo-header">Reserva tu bicicleta y sal a rodar por Medellín</p>
+            </div>
+
+            <nav aria-label="Navegación principal">
+                <ul class="umenu">
+                    <li><a href="../index.html">Menú principal</a></li>
+                    <li><a href="tarifas.html">Tarifas y recorridos</a></li>
+                    <li><a href="reservas.html" class="activo">Reservas y horarios</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
     <main>
-       <header>
-         <h2>Reserva Tu Bicicleta</h2>
-         <p>Elige tu horario, aparta tu bici y sal a recorrer la ciudad a tu ritmo.</p>
-         <br>
-         <nav aria-label="Navegación principal">
-            <ul id="menu">
-                <li><a href="../index.html" target="_blank">Menú principal</a></li>
-                <li><a href="tarifas.html" target="_blank">Tarifas y recorridos</a></li>
-                <li><a href="reservas.html" class="activo">Nuestro horario de atención</a></li>
-            </ul>
-         </nav>
-       </header>
-        <p>¿Tienes alguna duda?</p>
-        <a href="turuedalibre@gmail.com">Contáctanos aquí</a>
-       <aside>
-         <h2>Horario de atención</h2>
+        <div class="reservas-layout">
+            <aside class="horario-card">
+                <h2>Horario de atención</h2>
+                <p>Visítanos en nuestra estación principal o programa tu entrega con anticipación:</p>
 
-          <ul>
-            <li><strong>Lunes a Viernes</strong> 7:00 am-7:00 pm</li>
-            <li><strong>Sabados, Domingos y Festivos</strong> 6:00 am-2:00 pm</li>
-        </ul>
-         <section>
-            <h3>Formulario de reserva</h3>
-            <form action="enviar-datos" method="post" class="formulario">
-                <fieldset>
-                    <legend>Tus Datos</legend>
-                    <div class="campos">
-                        <div class="cortos">
-                    <label for="nombre">Nombre Completo:</label>
-                    <input type="text" name="nombre"  required minlength="3" placeholder="Ingresa Nombres y Apellidos">
+                <ul class="lista-horarios">
+                    <li><strong>Lunes a Viernes:</strong> 7:00 a. m. – 7:00 p. m.</li>
+                    <li><strong>Sábados, Domingos y Festivos:</strong> 6:00 a. m. – 2:00 p. m.</li>
+                </ul>
+
+                <div class="contacto-ayuda">
+                    <p><strong>¿Tienes alguna duda?</strong></p>
+                    <a href="mailto:turuedalibre@gmail.com" class="btn-secundario">Contáctanos aquí</a>
+                </div>
+            </aside>
+
+            <section class="formulario-seccion">
+                <h2>Formulario de reserva</h2>
+                <p>Completa tus datos y selecciona el modelo y la ruta de tu preferencia.</p>
+
+                <form action="#" method="post" class="formulario">
+                    <fieldset>
+                        <legend>Tus Datos</legend>
+
+                        <div class="campos">
+                            <div class="cortos">
+                                <label for="nombre">Nombre Completo:</label>
+                                <input type="text" id="nombre" name="nombre" required minlength="3"
+                                    placeholder="Ingresa nombres y apellidos">
+                            </div>
+
+                            <div class="cortos">
+                                <label for="documento">Documento:</label>
+                                <input type="text" id="documento" name="documento" inputmode="numeric"
+                                    pattern="[0-9]{6,10}" maxlength="10" required placeholder="Ej. 1020304050">
+                            </div>
                         </div>
-                    <br>
-                    <div class="cortos">
-                    <label for="documento">Documento:</label>
-                    <input type="number" name="documento" id="documento" min="6" max="10" required>
-                    </div>
-                    </div>
-                    <br>
-                    <label for="correo">Correo Electronico:</label>
-                    <input type="email"  name="correo" required placeholder="example@gmail.com">
-                    <br>
-                    <label for="telefono">Teléfono</label>
-                    <input type="tel" name="telefono" placeholder="+57" maxlength="10" pattern="3[0-9] {10}">
-                </fieldset>
 
-                
-                <br>
-                <fieldset>
-                    <legend>Tu Alquiler</legend>
+                        <label for="correo">Correo Electrónico:</label>
+                        <input type="email" id="correo" name="correo" required placeholder="ejemplo@gmail.com">
 
-                    <label for="ruta">Selecciona tu Ruta:</label>
-                    <select name="ruta" >
-                        <option value="rio">Río</option>
-                        <option value="parques">Parques</option>
-                        <option value="sabores de barrio">Sabores de Barrio</option>
-                        <option value="recorrido las palmas">Recorridos las palmas</option>
-                    </select>
-                    <br>
-                        <label>Fecha que deseas viajar:</label>
-                        <input type="date" inputmode="fecha" name="fecha" required min="2026-11-01" max="2026-12-31">
-                   
-                    <br>
-                    <label for="bicicleta"> Selecciona tu Tipo de Bicicleta</label>
-                    <select name="bicicleta" >
-                        <option value="urbana">Urbana</option>
-                        <option value="montana">montaña</option>
-                        <option value="electrica">Electrica</option>
-                    </select>
-                    <br>
-                    <label for="cantidad">Cantidad de bicicletas:</label>
-                    <input type="number"  name="cantidad" required placeholder="Nº Bicicletas" min="1" max="6">
-                </fieldset>
+                        <label for="telefono">Teléfono:</label>
+                        <input type="tel" id="telefono" name="telefono" maxlength="10" pattern="3[0-9]{9}" required
+                            placeholder="3001234567">
+                    </fieldset>
 
-                <br>
-                <fieldset>
-                    <legend>Confirmación</legend>
+                    <fieldset>
+                        <legend>Tu Alquiler</legend>
 
-                    <input type="checkbox" id="terminos" name="terminos required">
-                    <label for="terminos">Acepto los terminos, condiciones y politicas de privacidad</label>
-                
-                </fieldset>
-                <br>
-                 <button type="submit">Confirmar y Enviar datos</button>
-                 <br>
-                <br>
-                 <label for="comentarios">Comentarios</label>
-                 <br>
-                 <textarea name="comentarios"  maxlength="300" placeholder="Opiniones, quejas, dudas. Sientete libre de expresarte"></textarea>
-            </form>
-         </section>
+                        <label for="ruta">Selecciona tu Ruta:</label>
+                        <select id="ruta" name="ruta" required>
+                            <option value="rio">Río</option>
+                            <option value="parques">Parques</option>
+                            <option value="sabores-de-barrio">Sabores de Barrio</option>
+                            <option value="recorrido-las-palmas">Recorrido Las Palmas</option>
+                        </select>
 
-       
-       </aside>
+                        <div class="campos">
+                            <div class="cortos">
+                                <label for="fecha">Fecha del recorrido:</label>
+                                <input type="date" id="fecha" name="fecha" required min="2026-11-01" max="2026-12-31">
+                            </div>
+
+                            <div class="cortos">
+                                <label for="cantidad">Cantidad de bicicletas:</label>
+                                <input type="number" id="cantidad" name="cantidad" required placeholder="1 a 6" min="1"
+                                    max="6">
+                            </div>
+                        </div>
+
+                        <label for="bicicleta">Selecciona tu Tipo de Bicicleta:</label>
+                        <select id="bicicleta" name="bicicleta" required>
+                            <option value="urbana-clasica">Urbana Clásica ($10.000 / hora)</option>
+                            <option value="urbana-plegable">Urbana Plegable ($12.000 / hora)</option>
+                            <option value="montana">Montaña Trail ($15.000 / hora)</option>
+                            <option value="gravel">Gravel Aventura ($18.000 / hora)</option>
+                            <option value="electrica">Eléctrica Urbana ($25.000 / hora)</option>
+                            <option value="infantil">Infantil ($8.000 / hora)</option>
+                            <option value="tandem">Tándem ($20.000 / hora)</option>
+                        </select>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Confirmación y Comentarios</legend>
+
+                        <label for="comentarios">Comentarios (opcional):</label>
+                        <textarea id="comentarios" name="comentarios" rows="3" maxlength="300"
+                            placeholder="Opiniones, dudas o requerimientos especiales"></textarea>
+
+                        <div class="checkbox-grupo">
+                            <input type="checkbox" id="terminos" name="terminos" required>
+                            <label for="terminos">Acepto los términos, condiciones y políticas de privacidad</label>
+                        </div>
+                    </fieldset>
+
+                    <button type="submit">Confirmar y Enviar datos</button>
+                </form>
+            </section>
+        </div>
     </main>
 
-     <footer>
-        <h4>&copy Rueda Libre</h4><p>Todos los derechos reservados.</p>
-        <p><a href="turuedalibre@gmail.com">turuedalibre@gmail.com</a></p>
-        <p>2026.</p>
-
+    <footer class="pie">
+        <div class="pie-contenido">
+            <h4>&copy; 2026 Rueda Libre</h4>
+            <p>Todos los derechos reservados.</p>
+            <p><strong>Contacto:</strong> <a href="mailto:turuedalibre@gmail.com">turuedalibre@gmail.com</a></p>
+        </div>
     </footer>
 
-     <a href="https://wa.me/573000000000" class="btn-whatsapp" target="_blank" rel="noopener noreferrer">
-             <img src="../img/WhatsApp.svg.webp" alt="WhatsApp">
-        </a>
-    
+    <a href="https://wa.me/573000000000" class="btn-whatsapp" target="_blank" rel="noopener noreferrer"
+        aria-label="Contactar por WhatsApp">
+        <img src="../img/WhatsApp.svg.webp" alt="WhatsApp">
+    </a>
 </body>
+
 </html>
