@@ -858,3 +858,63 @@ DÍA 3
 - **Pendiente:** Revisar en la URL publicada de GitHub Pages tras el último `push` que todas las rutas relativas (`img/...`, `../img/...`, `../paginas/...`) resuelvan sin errores `404` en móvil y escritorio.
 ## Integración Rueda Libre + Rueda Nocturna (Sprint de 40 minutos)
 
+
+Bitácora de Unión: Rueda Libre + Rueda Nocturna
+Autor: David Stiven Alvarez Mesa
+
+Alcance: Integración de Rueda Nocturna (nocturna/) dentro del repositorio de Rueda Libre y resolución de incidencias para el despliegue en GitHub Pages
+
+Tiempo total invertido: 1 hora 30 minutos (90 minutos)
+
+Entrada 01 — Unificación de identidad visual y estilos
+Tiempo invertido: 25 minutos
+
+Estado: Completado
+
+Qué se hizo: Se alinearon la paleta de colores y las fuentes tipográficas entre el sitio principal (Rueda Libre) y la landing page Rueda Nocturna (nocturna/) para mantener una identidad visual coherente en todo el proyecto unificado.
+
+Resultado: Estilos y tipografías integrados sin rupturas visuales entre ambas vistas.
+
+Entrada 02 — Configuración de navegación cruzada
+Tiempo invertido: 20 minutos
+
+Estado: Completado
+
+Qué se hizo: Se conectaron las páginas mediante rutas relativas (../index.html y ../paginas/reservas.html) y se añadieron accesos en el menú principal y el carrusel para enlazar Rueda Libre con Rueda Nocturna.
+
+Resultado: Navegación bidireccional funcional entre el sitio principal, la vista nocturna y el flujo de reservas.
+
+Entrada 03 — Preparación de estilos compilados de Tailwind CSS
+Tiempo invertido: 15 minutos
+
+Estado: Completado
+
+Qué se hizo: Se verificó la disponibilidad y carga de la hoja de estilos compilada en nocturna/src/output.min.css para que la landing nocturna aplique sus utilidades directamente en el sitio publicado.
+
+Resultado: Hoja de estilos compilada lista para servir en GitHub Pages.
+
+Entrada 04 — Limpieza de node_modules y resolución de conflicto de submódulo en Git
+Tiempo invertido: 30 minutos
+
+Estado: Completado
+
+Qué se hizo:
+
+Se añadió nocturna/node_modules/ al archivo .gitignore en la raíz del repositorio para excluir dependencias pesadas del control de versiones.
+
+Se identificó el fallo del build en GitHub Actions (exit code 128: No url found for submodule path 'nocturna' in .gitmodules), originado por tener nocturna/ registrada como un enlace de submódulo roto.
+
+Se respaldaron los archivos de nocturna/ (index.html, src/, package.json, package-lock.json), se eliminó la referencia de submódulo del repositorio y se reincorporó nocturna/ como carpeta normal.
+
+Resultado: Repositorio limpio, sin node_modules ni conflicto de submódulo, listo para compilar y publicar en GitHub Pages.
+
+Resumen de tiempos
+Unificación visual y de estilos: 25 min
+
+Navegación cruzada: 20 min
+
+Compilación Tailwind (output.min.css): 15 min
+
+Gestión de .gitignore, submódulo y limpieza de nocturna/: 30 min
+
+Total: 1 h 30 min (90 min)
