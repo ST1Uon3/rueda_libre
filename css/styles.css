@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap");
+
 /* ==========================================================================
    VARIABLES GLOBALES Y PALETA DE COLORES (COMPARTIDO EN TODO EL SITIO)
    ========================================================================== */
@@ -7,7 +9,25 @@
   --Azul-Noche: #14213D;     /* Títulos y encabezado */
   --Crema: #FAF6EF;          /* Fondo general */
   --Gris-Asfalto: #5B6470;   /* Texto secundario */
+  --Amarillo-Farol: #FACC15; /* Acento de campaña y foco */
   --Blanco: #FFFFFF;
+
+  --verde-ruta: var(--Verde-Ruta);
+  --naranja-pedal: var(--Naranja-Pedal);
+  --azul-noche: var(--Azul-Noche);
+  --crema: var(--Crema);
+  --gris-asfalto: var(--Gris-Asfalto);
+  --amarillo-farol: var(--Amarillo-Farol);
+  --blanco: var(--Blanco);
+
+  --bs-primary: #1E7A4F;
+  --bs-secondary: #5B6470;
+  --bs-warning: #F39A2B;
+  --bs-info: #FACC15;
+  --bs-light: #FAF6EF;
+  --bs-dark: #14213D;
+  --bs-body-bg: #FAF6EF;
+  --bs-body-color: #5B6470;
 
   --fuente-titulos: "Montserrat", "Helvetica Neue", Arial, sans-serif;
   --fuente-cuerpo: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -76,6 +96,7 @@ p {
   border-radius: var(--radio);
   background-color: var(--Verde-Ruta);
   color: var(--Blanco);
+  font-family: var(--fuente-titulos);
   font-weight: 600;
   text-decoration: none;
   text-align: center;
@@ -95,6 +116,7 @@ p {
   border-radius: var(--radio);
   background-color: var(--Naranja-Pedal);
   color: var(--Azul-Noche);
+  font-family: var(--fuente-titulos);
   font-weight: 700;
   text-decoration: none;
   text-align: center;
@@ -146,6 +168,7 @@ p {
 
 .subtitulo-header {
   color: var(--Naranja-Pedal);
+  font-family: var(--fuente-titulos);
   font-weight: 600;
   margin-bottom: 0;
 }
@@ -159,6 +182,7 @@ p {
 
 .umenu a {
   color: var(--Crema);
+  font-family: var(--fuente-titulos);
   text-decoration: none;
   font-weight: 600;
   padding: 0.45rem 0.9rem;
@@ -231,15 +255,13 @@ p {
 }
 
 .pie a:hover {
-  color: var(--Naranja-Pedal);
+  color: var(--Amarillo-Farol);
 }
 
 /* ==========================================================================
    SECCIÓN DE ESTILOS DE INDEX.HTML
    (Portada, cuadrícula de flota, carrusel de rutas/promociones y servicios)
    ========================================================================== */
-
-/* --- Portada / Hero (index.html) --- */
 .portada {
   max-width: 1140px;
   margin-inline: auto;
@@ -269,10 +291,9 @@ p {
 }
 
 .acciones-portada .btn-enlace:hover {
-  color: var(--Naranja-Pedal);
+  color: var(--Amarillo-Farol);
 }
 
-/* --- Bloques de Contenido (index.html) --- */
 .seccion-bloque {
   margin-bottom: var(--espacio-xl);
 }
@@ -290,7 +311,6 @@ p {
   margin-bottom: var(--espacio-md);
 }
 
-/* --- Cuadrícula de Nuestra Flota (index.html) --- */
 .flota-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -306,6 +326,12 @@ p {
   display: flex;
   flex-direction: column;
   box-shadow: 0 4px 10px rgba(20, 33, 61, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bici:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(20, 33, 61, 0.14);
 }
 
 .bici img {
@@ -336,6 +362,7 @@ p {
 }
 
 .bici-info .precio {
+  font-family: var(--fuente-titulos);
   font-weight: 700;
   font-size: 1.05rem;
   color: var(--Azul-Noche);
@@ -349,6 +376,7 @@ p {
   padding: 0.6rem 1rem;
   background-color: var(--Verde-Ruta);
   color: var(--Blanco);
+  font-family: var(--fuente-titulos);
   text-decoration: none;
   font-weight: 600;
   border-radius: 6px;
@@ -360,7 +388,6 @@ p {
   color: var(--Azul-Noche);
 }
 
-/* --- Carrusel de Galería de Rutas y Promociones (index.html) --- */
 .seccion-header-carrusel {
   display: flex;
   justify-content: space-between;
@@ -448,6 +475,7 @@ p {
   align-self: flex-start;
   background-color: var(--Naranja-Pedal);
   color: var(--Azul-Noche);
+  font-family: var(--fuente-titulos);
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -472,7 +500,6 @@ p {
   color: var(--Azul-Noche);
 }
 
-/* --- Servicios y Cómo Alquilar (index.html) --- */
 .servicios-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -493,8 +520,9 @@ p {
 
 .etiqueta-nuevo {
   display: inline-block;
-  background-color: var(--Naranja-Pedal);
+  background-color: var(--Amarillo-Farol);
   color: var(--Azul-Noche);
+  font-family: var(--fuente-titulos);
   font-size: 0.8rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -579,6 +607,7 @@ p {
   display: inline-block;
   background-color: var(--Naranja-Pedal);
   color: var(--Azul-Noche);
+  font-family: var(--fuente-titulos);
   font-size: 0.78rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -655,16 +684,7 @@ p {
   background-color: var(--Naranja-Pedal);
 }
 
-/* --- Mejora visual de tarjetas de Nuestra Flota (index.html) --- */
-.bici {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.bici:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 18px rgba(20, 33, 61, 0.14);
-}
-
+/* --- Badges y specs de Nuestra Flota --- */
 .bici-media {
   position: relative;
 }
@@ -675,6 +695,7 @@ p {
   left: 10px;
   background-color: var(--Azul-Noche);
   color: var(--Crema);
+  font-family: var(--fuente-titulos);
   font-size: 0.74rem;
   font-weight: 700;
   padding: 0.2rem 0.6rem;
@@ -706,7 +727,6 @@ p {
 
 /* ==========================================================================
    SECCIÓN DE ESTILOS DE PAGINAS/TARIFAS.HTML
-   (Logo en cabecera, tablas de tarifas/recorridos y recomendaciones)
    ========================================================================== */
 .marca-header {
   display: flex;
@@ -756,6 +776,7 @@ p {
 #rtabla th {
   background-color: var(--Azul-Noche);
   color: var(--Crema);
+  font-family: var(--fuente-titulos);
 }
 
 #btabla tbody tr:nth-child(even),
@@ -803,7 +824,6 @@ p {
 
 /* ==========================================================================
    SECCIÓN DE ESTILOS DE PAGINAS/RESERVAS.HTML
-   (Layout de reservas, tarjeta de horarios y formulario)
    ========================================================================== */
 .reservas-layout {
   display: grid;
@@ -874,4 +894,88 @@ p {
   font-family: var(--fuente-titulos);
   font-weight: 700;
   color: var(--Azul-Noche);
-  padding: 0
+  padding: 0 0.5rem;
+}
+
+.formulario label {
+  display: block;
+  font-family: var(--fuente-titulos);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--Azul-Noche);
+  margin-bottom: 0.35rem;
+}
+
+.formulario input[type="text"],
+.formulario input[type="email"],
+.formulario input[type="tel"],
+.formulario input[type="date"],
+.formulario input[type="number"],
+.formulario select,
+.formulario textarea {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #cbbda8;
+  border-radius: 6px;
+  background-color: var(--Crema);
+  color: var(--Azul-Noche);
+  font-family: var(--fuente-cuerpo);
+  font-size: 0.95rem;
+  margin-bottom: var(--espacio-md);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.formulario input:focus,
+.formulario select:focus,
+.formulario textarea:focus {
+  outline: none;
+  border-color: var(--Verde-Ruta);
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.45);
+}
+
+.campos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espacio-md);
+}
+
+@media (min-width: 640px) {
+  .campos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.checkbox-grupo {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.checkbox-grupo input[type="checkbox"] {
+  margin-top: 0.25rem;
+  accent-color: var(--Verde-Ruta);
+}
+
+.checkbox-grupo label {
+  margin-bottom: 0;
+  font-family: var(--fuente-cuerpo);
+  font-weight: 400;
+}
+
+.formulario button[type="submit"] {
+  background-color: var(--Verde-Ruta);
+  color: var(--Blanco);
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.8rem 1.6rem;
+  border: none;
+  border-radius: var(--radio);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.formulario button[type="submit"]:hover {
+  background-color: #165c3b;
+  transform: translateY(-2px);
+}

@@ -828,3 +828,33 @@ DÍA 2
     - bi bi-arrow-right: Inserta un ícono de Bootstrap Icons con una flecha 
       apuntando hacia la derecha, usada generalmente para indicar una acción o 
       enlace ("siguiente", "ver más", etc.).
+
+
+DÍA 3
+
+---
+
+3.10.6 
+
+## Integración Rueda Libre + Rueda Nocturna (Sprint de 40 minutos)
+
+### Tiempo real registrado
+- **Tiempo límite establecido:** 40 minutos
+- **Tiempo real invertido:** 36 minutos
+  - Enlaces en navbar y 4.ª diapositiva del carrusel en `index.html`, `paginas/tarifas.html` y `paginas/reservas.html`: ~8 min
+  - Enlaces de retorno y reserva en `nocturna/index.html` (`../index.html` en logo y navegación, `../paginas/reservas.html` en "Reserva tu bici") y unificación de contacto en el footer: ~8 min
+  - Unificación de colores (`#14213D`, `#1E7A4F`, `#F39A2B`, `#FAF6EF`, `#5B6470`, `#FACC15`), fuentes (`Montserrat` y `Open Sans`) y compilación de `./src/output.min.css` dentro de `nocturna/`: ~12 min
+  - Verificación de rutas relativas, carga de estilos en `nocturna/` y pruebas en local / GitHub Pages: ~8 min
+
+### Enlaces y rutas verificados
+- **Sitio principal (`index.html`) → Rueda Nocturna:** `nocturna/index.html` (en barra de navegación y en la diapositiva `4/4` del carrusel).
+- **Páginas secundarias (`paginas/tarifas.html` y `paginas/reservas.html`) → Rueda Nocturna:** `../nocturna/index.html` (en barra de navegación).
+- **Rueda Nocturna (`nocturna/index.html`) → Inicio Rueda Libre:** `../index.html` (en el logo y en el botón `Rueda Libre` de la barra de navegación, además del enlace en el pie de página).
+- **Rueda Nocturna (`nocturna/index.html`) → Reservas:** `../paginas/reservas.html` (botón `Reserva tu bici`).
+- **Contacto unificado:** `turuedalibre@gmail.com` presente en el pie de página de ambos proyectos.
+
+### Incidencias resueltas y pendientes
+- **Resuelto:** Al mover `Rueda Nocturna` a la subcarpeta `nocturna/`, la página cargaba sin estilos hasta copiar todos los archivos del proyecto y recompilar `./src/output.min.css` desde `nocturna/`.
+- **Pendiente:** Revisar en la URL publicada de GitHub Pages tras el último `push` que todas las rutas relativas (`img/...`, `../img/...`, `../paginas/...`) resuelvan sin errores `404` en móvil y escritorio.
+## Integración Rueda Libre + Rueda Nocturna (Sprint de 40 minutos)
+
